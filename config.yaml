@@ -1,0 +1,39 @@
+region:
+  name: Brasil_Sudeste
+  bbox: [-55.0, -15.0, -35.0, -5.0]
+  resolution_deg: 0.5
+
+target_sector: energy
+
+periods:
+  historical: ["1980-01-01", "2014-12-31"]
+  baseline: ["1961-01-01", "1990-12-31"]
+
+scenarios: [historical, ssp126, ssp245, ssp585]
+
+extreme_indices:
+  heatwave:
+    percentile: 90
+    min_duration_days: 3
+  heavy_precip:
+    percentile: 95
+  extreme_wind:
+    percentile: 99
+
+ou_params:
+  dt: 1.0
+  harmonic_order: 4
+
+copula_params:
+  families: [gaussian, t, clayton, gumbel, frank]
+  bootstrap_n: 1000
+
+cascade_params:
+  alpha: 0.8
+  max_iterations: 100
+  failure_duration_hours: 24
+  gamma: 0.3
+
+uncertainty_params:
+  n_bootstrap: 1000
+  confidence_levels: [0.05, 0.50, 0.95]
